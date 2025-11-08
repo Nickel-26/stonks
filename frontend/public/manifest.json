@@ -1,0 +1,9 @@
+{
+  "short_name": "STONKS FrontEnd",
+  "name": "STONKS FrontEnd",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff"
+}

@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global base typography and layout improvements */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply antialiased text-gray-800 dark:text-gray-100 bg-gray-50 dark:bg-gray-900; }
+  h1, h2, h3, h4 { @apply tracking-tight; }
+  h1 { @apply text-3xl md:text-4xl font-extrabold; }
+  h2 { @apply text-2xl md:text-3xl font-bold; }
+  p  { @apply leading-relaxed; }
+  a  { @apply transition-colors; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%) translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(-50%);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* New global animations and interaction helpers */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in .35s ease-out both; }
+.animate-scale-in { animation: scale-in .25s ease-out both; }
+.animate-float-up { animation: float-up 3s ease-in-out infinite; }
+
+/* Card and button hover helpers */
+.hover-card { transition: transform .25s ease, box-shadow .25s ease; }
+.hover-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04); }
+
+.btn-transition { transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease; }
+.btn-transition:hover { transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05); }
+.btn-transition:active { transform: translateY(0); box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06); }
+
+/* Epic hover utilities */
+.btn-epic { position: relative; overflow: hidden; transition: transform .25s cubic-bezier(.2,.9,.3,1), box-shadow .25s ease, filter .25s ease; }
+.btn-epic:hover { transform: translateY(-4px) scale(1.02) rotate(-0.4deg); box-shadow: 0 25px 40px -12px rgba(59,130,246,.25), 0 12px 20px -10px rgba(99,102,241,.18); filter: brightness(1.02) saturate(1.05); }
+
+.hover-epic { transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease, filter .35s ease; will-change: transform, box-shadow; }
+.hover-epic:hover { transform: translateY(-10px) rotate(-0.6deg) scale(1.04); box-shadow: 0 30px 50px -15px rgba(0,0,0,.18), 0 14px 28px -10px rgba(0,0,0,.08); }
+
+/* Shine effect for images and cards */
+.hover-shine { position: relative; overflow: hidden; }
+.hover-shine::after { content: ''; position: absolute; top: -50%; left: -30%; width: 40%; height: 200%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%); transform: skewX(-20deg) translateX(-20%); transition: transform .8s cubic-bezier(.2,.9,.3,1), opacity .4s ease; opacity: 0; pointer-events: none; }
+.hover-shine:hover::after { transform: skewX(-20deg) translateX(220%); opacity: 1; }
+
+/* Subtle 3D tilt */
+.hover-tilt { perspective: 1000px; }
+.hover-tilt > * { transform-origin: center; transition: transform .35s ease; }
+.hover-tilt:hover > * { transform: rotateX(6deg) rotateY(-6deg); }
+
+/* Neon glow */
+.hover-glow:hover { box-shadow: 0 10px 30px rgba(99,102,241,0.18), 0 6px 20px rgba(59,130,246,0.12); }
+
+/* Animated gradient backgrounds */
+@keyframes gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animated-gradient {
+  background-size: 200% 200%;
+  animation: gradient-pan 8s ease infinite;
+}
+
+/* Parallax helpers for smooth layered movement */
+[data-parallax] { transition: transform .35s cubic-bezier(.2,.9,.3,1); will-change: transform; }
+
+/* Ensure text remains readable on top of animated gradients */
+.text-on-gradient { text-shadow: 0 2px 8px rgba(0,0,0,0.45); }
+
+/* Reduce the overlay text-shadow specifically for the welcome prompt in dark mode */
+.dark .welcome-prompt h3,
+.dark .welcome-prompt p {
+  /* subtle shadow to improve legibility without heavy glow */
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
