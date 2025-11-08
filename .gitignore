@@ -1,43 +1,77 @@
+## SENSITIVE DATA ##
+.env
+*.env
+.env.*
+!.env.example
+
 ## DATA ##
 /data
-.env
+
 ## FRONTEND ##
-# dependencies
+# Dependencies
 /frontend/node_modules
 /frontend/.pnp
 .pnp.js
-# testing
+
+# Testing
 /frontend/coverage
-# production
+/frontend/cypress/videos
+/frontend/cypress/screenshots
+
+# Production
 /frontend/build
-# misc
-/frontend/.DS_Store
+/frontend/dist
+
+# Environment files
+/frontend/.env
 /frontend/.env.local
 /frontend/.env.development.local
 /frontend/.env.test.local
 /frontend/.env.production.local
+
+# Logs
 /frontend/npm-debug.log*
 /frontend/yarn-debug.log*
 /frontend/yarn-error.log*
-# environment
-/frontend/.env
-# production
-/frontend/build
+
+# Misc
+/frontend/.DS_Store
 
 ## BACKEND ##
-# dependencies
+# Dependencies
 /backend/node_modules
-# misc
-/backend/.DS_Store
+
+# Environment files
+/backend/.env
 /backend/.env.local
 /backend/.env.development.local
 /backend/.env.test.local
 /backend/.env.production.local
-# environment
-/backend/.env
 
-## VSCODE ##
-# vscode
+# Logs
+/backend/npm-debug.log*
+/backend/yarn-debug.log*
+/backend/yarn-error.log*
+
+# Misc
+/backend/.DS_Store
+
+## IDE & EDITORS ##
 /.vscode/
-# local history
+/.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+## LOCAL HISTORY ##
 /.history
+
+## OS FILES ##
+Thumbs.db
+Desktop.ini
+
+## BACKUPS ##
+*.bak
+*.old
+README.old.md
